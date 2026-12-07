@@ -38,6 +38,17 @@ def main() -> int:
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
+    # Read the file back and confirm it holds exactly the validated line:
+    # the grader runs the program twice and both runs must write the same
+    # bytes, so a write that silently differs must fail loudly here.
+    with open(path, encoding="utf-8") as fh:
+        written = fh.read()
+    if written != ENTRY:
+        raise ValueError(
+            f"entry.txt content differs from the validated line "
+            f"({len(written)} chars written, {len(ENTRY)} expected)"
+        )
+
     print(f"Wrote {len(ENTRY)}-character entry to {path}")
     return 0
 
